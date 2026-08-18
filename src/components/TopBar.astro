@@ -1,0 +1,24 @@
+---
+import { SECTIONS } from '../site.config';
+
+const path = Astro.url.pathname;
+const today = new Date().toLocaleDateString('en-US', {
+  month: 'short',
+  day: '2-digit',
+  year: 'numeric',
+});
+---
+<div class="topbar">
+  <div class="topbar__row">
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}>DnR</a>
+      {SECTIONS.map((s) => (
+        <a href={`/${s.slug}/`} aria-current={path.startsWith(`/${s.slug}`) ? 'page' : undefined}>
+          {s.label}
+        </a>
+      ))}
+      <a href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a>
+    </nav>
+    <span>{today} · Ed. 01</span>
+  </div>
+</div>
